@@ -89,7 +89,7 @@ const RoutePlanner = () => {
 
     try {
         // Try Python service first
-        let response = await fetch('http://localhost:5001/api/routes/calculate', {
+        let response = await fetch('http://localhost:5000/api/routes/calculate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
