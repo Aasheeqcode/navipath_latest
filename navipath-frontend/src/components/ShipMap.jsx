@@ -217,7 +217,11 @@ const ShipMap = forwardRef(({ routeData, showWeather }, ref) => {
 
   const defaultCenter = [20.5937, 78.9629];
   const defaultZoom = 4;
-
+  const maxBounds = [
+    [-90, -180],
+    [90, 180]
+  ];
+  
   // Build full route path
   const routePositions = routeData ? [
     routeData.startCoords, 
@@ -233,6 +237,8 @@ const ShipMap = forwardRef(({ routeData, showWeather }, ref) => {
         ref={mapRef}
         center={defaultCenter} 
         zoom={defaultZoom} 
+        maxBounds={maxBounds}
+        maxBoundsViscosity={1.0}
         scrollWheelZoom={true} 
         className="h-full w-full"
         zoomControl={false}
