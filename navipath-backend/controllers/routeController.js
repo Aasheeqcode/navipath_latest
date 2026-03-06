@@ -1,6 +1,13 @@
 // Import the JSON data
 // ensure the 'data' folder exists next to 'controllers' folder
-const routeData = require('../predefined_routes/Routes.json'); 
+let routeData;
+try {
+    routeData = require('../predefined_routes/Routes.json');
+    console.log(`✅ Loaded ${routeData.routes.length} routes from Routes.json`);
+} catch (error) {
+    console.error('❌ Failed to load Routes.json:', error.message);
+    routeData = { routes: [] }; // Fallback to empty routes
+}
 
 // @desc    Get List of Available Ports (for Dropdowns)
 // @route   GET /api/routes/ports
@@ -20,7 +27,7 @@ exports.getAvailablePorts = (req, res) => {
 
         // Convert Set to Array and sort alphabetically
         const portList = Array.from(ports).sort();
-        console.log("request received");
+        console.log("request received for ports, found:", portList.length);
         // Return JSON explicitly
         res.status(200).json(portList);
 
@@ -36,7 +43,18 @@ exports.calculateRoute = (req, res) => {
     try {
         const { source, destination } = req.body;
 
+        // Validate input
+        if (!source || !destination) {
+            return res.status(400).json({ error: "Source and destination are required" });
+        }
+
         console.log(`Searching route: ${source} -> ${destination}`);
+
+        // Check if route data is loaded
+        if (!routeData || !routeData.routes || routeData.routes.length === 0) {
+            console.error("Route data not loaded");
+            return res.status(500).json({ error: "Route database is empty or not loaded" });
+        }
 
         // Find the route in the JSON file matching both ports
         const foundRoute = routeData.routes.find(r => 
@@ -45,7 +63,8 @@ exports.calculateRoute = (req, res) => {
         );
 
         if (!foundRoute) {
-            return res.status(404).json({ msg: "Route not found in database" });
+            console.log(`Route not found: ${source} -> ${destination}`);
+            return res.status(404).json({ msg: "Route not found in database", source, destination });
         }
 
         // IMPORTANT: GeoJSON format is [Longitude, Latitude]
@@ -54,6 +73,13 @@ exports.calculateRoute = (req, res) => {
         const leafletPath = foundRoute.geometry.coordinates.map(coord => [coord[1], coord[0]]);
         console.log(foundRoute.distance_km);
         console.log(foundRoute.eta_hours);
+        
+        // Validate route data
+        if (!foundRoute.distance_km || !foundRoute.eta_hours) {
+            console.error("Route missing distance or ETA data");
+            return res.status(500).json({ error: "Route data is incomplete" });
+        }
+        
         // Construct the response
         res.json({
         source,
