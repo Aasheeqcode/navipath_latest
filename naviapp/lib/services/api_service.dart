@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 // ⚠️ CHANGE THIS IP to your computer's IP (same as in Register Screen)
-const String BASE_URL = "http://10.214.241.159:5000/api";
+const String BASE_URL = "http://localhost:5000/api";
 //10.214.241.159
 //10.231.148.159
 

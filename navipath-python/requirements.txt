@@ -1,0 +1,7 @@
+fastapi==0.115.0
+uvicorn==0.31.0
+folium==0.17.0
+searoute==0.0.4
+geopy==2.4.1
+pydantic==2.8.2
+python-multipart==0.0.9
