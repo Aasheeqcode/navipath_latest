@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ship, Map, CloudSun, Box, LogOut, Menu, X } from 'lucide-react';
+import { Ship, Map, CloudSun, Box, LogOut, Menu, X,Waves } from 'lucide-react';
 
 const GlassNavbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,7 @@ const GlassNavbar = () => {
     { name: 'Route Planner', path: '/app/planner', icon: Map },
     { name: 'Fleet Management', path: '/app/fleet', icon: Ship },
     { name: 'Weather', path: '/app/weather', icon: CloudSun },
-    { name: 'Supply Chain', path: '/app/supply-chain', icon: Box },
+   { name: 'Digital Twin', path: '/app/digital-twin', icon: Ship },
   ];
 
   return (

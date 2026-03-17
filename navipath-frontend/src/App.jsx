@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage';       // Import
 import RoutePlanner from './pages/RoutePlanner';
 import FleetManagement from './pages/FleetManagement';
 import WeatherView from './pages/WeatherView';
+import MaritimeDigitalTwin from './pages/MaritimeDigitalTwin';
 
 function App() {
   return (
@@ -25,7 +26,7 @@ function App() {
 <Route path="/app/map" element={<RoutePlanner />} />
         <Route path="/app/fleet" element={<FleetManagement />} />
         <Route path="/app/weather" element={<WeatherView />} />
-        {/* Add Weather and Supply Chain later */}
+       <Route path="/app/digital-twin" element={< MaritimeDigitalTwin/>} />
       </Routes>
     </Router>
   );
